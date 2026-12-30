@@ -1,0 +1,35 @@
+REM ============================================================
+REM  pico-vault -- UNLOCK (decrypt) a dedicated folder
+REM  Trigger: GP4 -> GND at boot.
+REM  Edit $TARGET below to match the folder you locked.
+REM  Lab use only, on your own computer.
+REM ============================================================
+
+DEFAULT_DELAY 20
+
+REM Tunggu Windows selesai mengenali Pico (USB HID + drive) dan siap
+REM menerima ketikan. Tanpa jeda ini, Win+R bisa belum terbuka dan teks
+REM malah masuk ke jendela lain.
+DELAY 3000
+
+REM ------------------------- CONFIG ----------------------------
+VAR $TARGET = %USERPROFILE%\Pictures\Screenshots
+VAR $VOLUME = DUCKY,CIRCUITPY
+REM Harus sama dengan $MARKER di payload.dd (LOCK).
+VAR $MARKER = .KEEPSMILE
+REM -------------------------------------------------------------
+
+REM Dialog Run Windows hanya menerima sekitar 259 karakter, sedangkan
+REM perintah vault lengkap lebih panjang. Jalankan PowerShell dulu (baris
+REM pendek), beri waktu, lalu ketik perintah vault ke jendelanya.
+GUI r
+DELAY 700
+REM Pilih/bersihkan isi kotak Run (kadang masih berisi perintah lama).
+CTRL A
+STRINGLN powershell -NoProfile -Sta -ExecutionPolicy Bypass
+DELAY 2200
+
+STRINGLN $d=(Get-CimInstance Win32_LogicalDisk|?{$_.VolumeName -in '$VOLUME'.Split(',')}|Select -First 1).DeviceID
+DELAY 500
+STRINGLN if($d){& "$d\vault.ps1" -Mode Unlock -Target '$TARGET' -Volume '$VOLUME' -Marker '$MARKER'}else{Write-Host 'Pico drive not found - cabut lalu colok ulang Pico'}
+DELAY 4000

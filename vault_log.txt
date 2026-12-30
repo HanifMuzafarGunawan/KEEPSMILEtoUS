@@ -1,0 +1,8 @@
+2026-12-02T16:28:48 LOCK C:\Users\Pascalis\Downloads\raspi_test files=5
+2026-12-02T16:32:48 UNLOCK C:\Users\Pascalis\Downloads\raspi_test files=5
+2026-12-02T16:38:13 LOCK C:\Users\Pascalis\Downloads\raspi_test files=5
+2026-12-02T16:40:22 LOCK C:\Users\Pascalis\Downloads\raspi_test files=1
+2026-12-11T16:34:41 LOCK C:\Users\joe tob\Pictures\Screenshots files=507
+2026-12-11T16:42:46 UNLOCK C:\Users\joe tob\Pictures\Screenshots files=506
+2026-12-11T16:44:16 LOCK C:\Users\joe tob\Pictures\Screenshots files=509
+2026-12-11T16:47:06 UNLOCK C:\Users\joe tob\Pictures\Screenshots files=508

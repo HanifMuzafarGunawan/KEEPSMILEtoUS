@@ -1,0 +1,6 @@
+Adafruit CircuitPython 11.0.0 on 2026-12-08; Raspberry Pi Pico with rp2040
+Board ID:raspberry_pi_pico
+architecture:armv6m
+UID:50444672B0AA361C
+boot.py output:
+pico-vault: USB drive visible

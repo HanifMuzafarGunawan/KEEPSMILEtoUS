@@ -1,0 +1,40 @@
+REM ============================================================
+REM  pico-vault -- LOCK (encrypt) a dedicated folder
+REM  Default trigger: plug in with no jumper.
+REM  Edit $TARGET below. The folder must be named PicoVault or
+REM  contain an empty file named as $MARKER (.pico-vault default).
+REM  Lab use only, on your own computer.
+REM ============================================================
+
+DEFAULT_DELAY 20
+
+REM Tunggu Windows selesai mengenali Pico (USB HID + drive) dan siap
+REM menerima ketikan. Jangan terlalu cepat: tanpa jeda ini, Win+R bisa
+REM belum terbuka dan teks malah masuk ke jendela lain (mis. VS Code).
+DELAY 3000
+
+REM ------------------------- CONFIG ----------------------------
+VAR $TARGET = %USERPROFILE%\Pictures\Screenshots
+VAR $VOLUME = DUCKY,CIRCUITPY
+REM Nama file penanda di folder target. Ubah sesuka Anda (tanpa \ / : * ? " < > |).
+VAR $MARKER = .KEEPSMILE
+VAR $POPUP_TEXT = FOLDER INI TERKUNCI
+REM Nama file gambar di root Pico (contoh: popup.jpg). Kosong = tanpa gambar.
+VAR $POPUP_IMG = popup.jpg
+REM -------------------------------------------------------------
+
+REM Dialog Run Windows hanya menerima sekitar 259 karakter, sedangkan
+REM perintah vault lengkap lebih panjang. Karena itu jalankan PowerShell
+REM dulu (baris pendek), beri waktu, lalu ketik perintah vault ke jendela
+REM PowerShell yang sudah siap. Jendela dibiarkan terbuka agar error terbaca.
+GUI r
+DELAY 700
+REM Pilih/bersihkan isi kotak Run (kadang masih berisi perintah lama).
+CTRL A
+STRINGLN powershell -NoProfile -Sta -ExecutionPolicy Bypass
+DELAY 2200
+
+STRINGLN $d=(Get-CimInstance Win32_LogicalDisk|?{$_.VolumeName -in '$VOLUME'.Split(',')}|Select -First 1).DeviceID
+DELAY 500
+STRINGLN if($d){& "$d\vault.ps1" -Mode Lock -Target '$TARGET' -Volume '$VOLUME' -Marker '$MARKER' -PopupText '$POPUP_TEXT' -PopupImage '$POPUP_IMG'}else{Write-Host 'Pico drive not found - cabut lalu colok ulang Pico'}
+DELAY 4000
